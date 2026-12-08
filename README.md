@@ -2,6 +2,8 @@
 
 The front end of a point-of-sale platform: a single Angular application covering the till, the catalogue, sales documents and the reporting views behind them.
 
+**Live build:** https://pos-system-two-jet.vercel.app (it opens on the sign-in screen; there is no public demo account).
+
 ## Stack
 
 - Angular 20, standalone components, Angular Material and CDK

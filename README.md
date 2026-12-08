@@ -1,59 +1,28 @@
 # POS System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.5.
+The front end of a point-of-sale platform: a single Angular application covering the till, the catalogue, sales documents and the reporting views behind them.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 20, standalone components, Angular Material and CDK
+- PrimeNG 20 with the PrimeUIX theme layer, plus Tailwind 4 for layout
+- JWT authentication with `@auth0/angular-jwt` and route guards
+- `@ngx-translate` for runtime language switching, with `intl-tel-input` and `google-libphonenumber` for international customer numbers
+- Chart.js for reporting views, `jsbarcode` for printing barcode labels
+- `country-state-city` for address entry, `class-transformer` for mapping API payloads
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it locally
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # ng serve, http://localhost:4200
+npm run build    # production bundle
+npm test         # unit tests
+npm run format   # prettier
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The app expects the API from [POS-BE](https://github.com/alielzoghby/POS-BE) running locally; point it at that base URL in the environment file.
 
-```bash
-ng generate --help
-```
+## What is notable
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Feature modules are lazy loaded, the API layer is typed end to end and transformed through `class-transformer` rather than being used raw, and every string runs through `ngx-translate` so the UI can be switched without a rebuild.

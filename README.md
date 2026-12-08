@@ -2,8 +2,6 @@
 
 The front end of a point-of-sale platform: a single Angular application covering the till, the catalogue, sales documents and the reporting views behind them.
 
-**Live build:** https://pos-system-two-jet.vercel.app (it opens on the sign-in screen; there is no public demo account).
-
 ## Stack
 
 - Angular 20, standalone components, Angular Material and CDK
@@ -23,7 +21,7 @@ npm test         # unit tests
 npm run format   # prettier
 ```
 
-The app expects the API from [POS-BE](https://github.com/alielzoghby/POS-BE) running locally; point it at that base URL in the environment file.
+This is the front end only. It needs the API from [POS-BE](https://github.com/alielzoghby/POS-BE) running, and POS-BE needs its own `.env` with a Postgres connection string and a `JWT_SECRET` before it will start. Nothing is seeded, and the API only lets an existing admin create users, so the first admin has to be inserted into the database directly (a Prisma script is the quickest way). Point the app at the API base URL in the environment file, sign in as that admin, and the till and catalogue views open from there.
 
 ## What is notable
 
